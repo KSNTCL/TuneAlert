@@ -53,10 +53,11 @@ public class TestRunner {
         testSongImmutability();
         testSongExposure();
         testSongEquality();
+
         testPriorityEnum();
         testCountingNotifier();
         testNotificationService();
-
+              
         System.out.println("\n=== Summary ===");
         System.out.println("Passed: " + passed);
         System.out.println("Failed: " + failed);
