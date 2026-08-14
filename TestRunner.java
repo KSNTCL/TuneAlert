@@ -28,9 +28,11 @@ public class TestRunner {
         return new ArrayList<String>(Arrays.asList(ts));
     }
 
-    /** Notifier ปลอมสำหรับทดสอบ — จดทุกข้อความที่ถูกส่งเข้ามา
-     *  นี่คือผลพลอยได้ของ DIP: service พึ่ง interface
-     *  เราจึงเสียบตัวปลอมแทนอีเมล/SMS จริงได้ทันที */
+    /**
+     * Notifier ปลอมสำหรับทดสอบ — จดทุกข้อความที่ถูกส่งเข้ามา
+     * นี่คือผลพลอยได้ของ DIP: service พึ่ง interface
+     * เราจึงเสียบตัวปลอมแทนอีเมล/SMS จริงได้ทันที
+     */
     private static class FakeNotifier implements Notifier {
         final List<String> received = new ArrayList<String>();
 
@@ -62,6 +64,10 @@ public class TestRunner {
         System.out.println("Failed: " + failed);
         System.out.println("Total : " + (passed + failed));
         System.out.println(failed == 0 ? "ALL TESTS PASSED" : "SOME TESTS FAILED");
+
+        // Notifier a = new EmailNotifier() ;
+        // Notifier a = new CountingNotifier(new EmailNotifier());
+        // a.send("hello");
 
         if (failed > 0) {
             System.exit(1);
@@ -304,8 +310,7 @@ public class TestRunner {
         channels.add(ch1);
         channels.add(ch2);
 
-        NotificationService svc =
-                new NotificationService(channels, Priority.NORMAL);
+        NotificationService svc = new NotificationService(channels, Priority.NORMAL);
 
         check("channelCount reports 2", svc.channelCount() == 2);
 
