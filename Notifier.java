@@ -9,5 +9,5 @@
 public interface Notifier {
 
     /** ส่งข้อความแจ้งเตือนออกไปทางช่องทางนี้ */
-    void send(String message);
+    void send(String message); //ใครจะรับการแจ้งเตือน
 }
