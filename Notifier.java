@@ -7,7 +7,16 @@
  *      โดยไม่ต้องแก้โค้ดเดิมแม้บรรทัดเดียว
  */
 public interface Notifier {
-
     /** ส่งข้อความแจ้งเตือนออกไปทางช่องทางนี้ */
     void send(String message);
+
+    class Null implements Notifier{
+        @Override
+        public void send(String message) {
+            // ไม่ทำอะไรเลย — เป็น "ช่องทางว่าง" สำหรับทดสอบ
+        }
+    }
+    public static Notifier nullNotifier() {
+        return new Null();
+    }
 }
